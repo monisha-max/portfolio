@@ -1,0 +1,183 @@
+.section {
+  position: relative;
+  padding: 120px 24px;
+  background: #050505;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 180, 100, 0.7);
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 56px;
+  letter-spacing: -0.01em;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.4s, transform 0.4s, background 0.4s;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.035);
+  transform: translateY(-2px);
+}
+
+.cardFeatured {
+  border-color: rgba(255, 180, 100, 0.15);
+  background: rgba(255, 180, 100, 0.02);
+}
+
+.cardFeatured:hover {
+  border-color: rgba(255, 180, 100, 0.3);
+}
+
+.cardInner {
+  padding: 36px;
+}
+
+.cardTop {
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: rgba(255, 200, 130, 0.7);
+  font-weight: 400;
+}
+
+.description {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.research {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(255, 180, 100, 0.04);
+  border: 1px solid rgba(255, 180, 100, 0.08);
+}
+
+.researchItem {
+  font-size: 0.78rem;
+  color: rgba(255, 200, 130, 0.75);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.researchItem::before {
+  content: "📄 ";
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cardLinks {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.liveLink,
+.githubLink {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.liveLink {
+  background: rgba(255, 180, 100, 0.1);
+  border: 1px solid rgba(255, 180, 100, 0.2);
+  color: rgba(255, 200, 130, 0.9);
+}
+
+.liveLink:hover {
+  background: rgba(255, 180, 100, 0.18);
+  border-color: rgba(255, 180, 100, 0.4);
+}
+
+.githubLink {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.githubLink:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.techTag {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 20px;
+  }
+
+  .cardInner {
+    padding: 24px;
+  }
+
+  .techRow {
+    gap: 6px;
+  }
+}

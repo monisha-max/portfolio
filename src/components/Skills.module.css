@@ -1,0 +1,170 @@
+.section {
+  position: relative;
+  padding: 120px 24px;
+  background: #0a0a0a;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 180, 100, 0.7);
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 56px;
+  letter-spacing: -0.01em;
+}
+
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.category {
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.4s, background 0.4s;
+}
+
+.category:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.categoryLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Color themes */
+
+.orange .dot {
+  background: #ff8c42;
+  box-shadow: 0 0 12px rgba(255, 140, 66, 0.5);
+}
+.orange .categoryLabel {
+  color: rgba(255, 180, 100, 0.8);
+}
+.orange:hover {
+  border-color: rgba(255, 140, 66, 0.15);
+}
+.orange .tag:hover {
+  border-color: rgba(255, 140, 66, 0.4);
+  background: rgba(255, 140, 66, 0.08);
+  color: rgba(255, 180, 100, 0.9);
+}
+
+.blue .dot {
+  background: #5b9cf5;
+  box-shadow: 0 0 12px rgba(91, 156, 245, 0.5);
+}
+.blue .categoryLabel {
+  color: rgba(130, 180, 255, 0.8);
+}
+.blue:hover {
+  border-color: rgba(91, 156, 245, 0.15);
+}
+.blue .tag:hover {
+  border-color: rgba(91, 156, 245, 0.4);
+  background: rgba(91, 156, 245, 0.08);
+  color: rgba(150, 195, 255, 0.9);
+}
+
+.purple .dot {
+  background: #a78bfa;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.5);
+}
+.purple .categoryLabel {
+  color: rgba(180, 160, 255, 0.8);
+}
+.purple:hover {
+  border-color: rgba(167, 139, 250, 0.15);
+}
+.purple .tag:hover {
+  border-color: rgba(167, 139, 250, 0.4);
+  background: rgba(167, 139, 250, 0.08);
+  color: rgba(200, 185, 255, 0.9);
+}
+
+.green .dot {
+  background: #4ade80;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+}
+.green .categoryLabel {
+  color: rgba(120, 230, 160, 0.8);
+}
+.green:hover {
+  border-color: rgba(74, 222, 128, 0.15);
+}
+.green .tag:hover {
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.08);
+  color: rgba(140, 240, 175, 0.9);
+}
+
+/* Tags */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  font-size: 0.8rem;
+  padding: 7px 16px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 20px;
+  }
+
+  .category {
+    padding: 20px 24px;
+  }
+
+  .tags {
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    padding: 5px 12px;
+  }
+}

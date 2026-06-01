@@ -1,0 +1,269 @@
+.section {
+  position: relative;
+  padding: 120px 24px 48px;
+  background: #030303;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 140, 66, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 180, 100, 0.7);
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 48px;
+  letter-spacing: -0.02em;
+}
+
+.headingAccent {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 200, 130, 0.95),
+    rgba(255, 140, 66, 0.8)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.philosophy {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 48px;
+  max-width: 700px;
+}
+
+/* Thesis passage */
+
+.thesis {
+  max-width: 700px;
+  margin-bottom: 64px;
+}
+
+.thesis p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.thesis p:last-child {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.thesis em {
+  color: rgba(255, 200, 130, 0.9);
+  font-style: italic;
+}
+
+.philosophyLine {
+  width: 3px;
+  min-height: 60px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 180, 100, 0.7),
+    rgba(255, 180, 100, 0.1)
+  );
+  flex-shrink: 0;
+}
+
+.philosophy p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 300;
+}
+
+/* Research areas */
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 80px;
+}
+
+.areaCard {
+  padding: 36px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.areaCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 180, 100, 0.5),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.areaCard:hover {
+  border-color: rgba(255, 180, 100, 0.15);
+  background: rgba(255, 180, 100, 0.03);
+  transform: translateY(-4px);
+}
+
+.areaCard:hover::before {
+  opacity: 1;
+}
+
+.areaId {
+  font-size: 0.7rem;
+  color: rgba(255, 180, 100, 0.5);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.areaTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.areaDesc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 300;
+}
+
+/* Publications */
+
+.pubSection {
+  position: relative;
+}
+
+.pubHeading {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 24px;
+}
+
+.pubList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pubCard {
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: rgba(255, 180, 100, 0.02);
+  border: 1px solid rgba(255, 180, 100, 0.08);
+  transition: border-color 0.4s;
+}
+
+.pubCard:hover {
+  border-color: rgba(255, 180, 100, 0.2);
+}
+
+.pubType {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 180, 100, 0.6);
+  font-weight: 500;
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255, 180, 100, 0.08);
+}
+
+.pubTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.pubVenue {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 300;
+}
+
+.pubLink {
+  color: rgba(255, 200, 130, 0.7);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 180, 100, 0.2);
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.pubLink:hover {
+  color: rgba(255, 200, 130, 0.95);
+  border-color: rgba(255, 180, 100, 0.5);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 20px;
+  }
+
+  .heading br {
+    display: none;
+  }
+
+  .areas {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pubCard {
+    padding: 20px 24px;
+  }
+}

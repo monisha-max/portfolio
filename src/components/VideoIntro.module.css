@@ -1,0 +1,364 @@
+/* ============================================
+   CINEMATIC PORTFOLIO HERO
+   Premium dark cinematic aesthetic
+   ============================================ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Background Blurred Video Layer ---- */
+
+.bgVideoWrapper {
+  position: absolute;
+  inset: -40px;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bgVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(40px) brightness(0.4) saturate(1.3);
+  transform: scale(1.15);
+}
+
+/* ---- Gradient Overlays ---- */
+
+.gradientTop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.8) 0%,
+    transparent 40%
+  );
+  pointer-events: none;
+}
+
+.gradientBottom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.3) 30%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.gradientCenter {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---- Foreground Video ---- */
+
+.fgVideoWrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fgVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: radial-gradient(
+    ellipse 70% 80% at center,
+    black 40%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 80% at center,
+    black 40%,
+    transparent 100%
+  );
+}
+
+/* ---- Content Overlay ---- */
+
+.content {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 35vh;
+}
+
+.tagline {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 180, 100, 1);
+  margin-bottom: 16px;
+  font-weight: 500;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.firstName,
+.lastName {
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+
+.firstName {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lastName {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 200, 130, 0.95) 0%,
+    rgba(255, 140, 66, 0.8) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.7;
+  max-width: 500px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* ---- Video Controls (Glassmorphism) ---- */
+
+.controls {
+  position: absolute;
+  bottom: 100px;
+  right: 32px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controlBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.controlBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.controlBtn:active {
+  transform: scale(0.95);
+}
+
+/* ---- Sound Badge ---- */
+
+.soundBadge {
+  position: absolute;
+  bottom: 170px;
+  right: 24px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.soundBadgeVisible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.soundBadgeIcon {
+  font-size: 0.9rem;
+}
+
+/* ---- Scroll Indicator ---- */
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.scrollIndicator:hover {
+  opacity: 0.7;
+}
+
+.scrollText {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.scrollPulse {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 180, 100, 0.8)
+  );
+  animation: scrollPulseAnim 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulseAnim {
+  0% {
+    top: -40px;
+  }
+  50% {
+    top: 40px;
+  }
+  100% {
+    top: -40px;
+  }
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 768px) {
+  .content {
+    margin-top: 25vh;
+    padding: 0 16px;
+  }
+
+  .tagline {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+    max-width: 320px;
+  }
+
+  .controls {
+    bottom: 90px;
+    right: 16px;
+  }
+
+  .controlBtn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .soundBadge {
+    right: 16px;
+    bottom: 150px;
+    font-size: 0.65rem;
+  }
+
+  .fgVideo {
+    mask-image: radial-gradient(
+      ellipse 85% 75% at center,
+      black 30%,
+      transparent 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 85% 75% at center,
+      black 30%,
+      transparent 100%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    margin-top: 30vh;
+  }
+
+  .subtitle br {
+    display: none;
+  }
+}
