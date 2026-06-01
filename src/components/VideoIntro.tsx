@@ -5,6 +5,8 @@ import gsap from "gsap";
 import CinematicLayer from "./CinematicLayer";
 import styles from "./VideoIntro.module.css";
 
+const basePath = process.env.NODE_ENV === "production" ? "/portfolio" : "";
+
 export default function VideoIntro() {
   const sectionRef = useRef<HTMLElement>(null);
   const fgVideoRef = useRef<HTMLVideoElement>(null);
@@ -165,7 +167,7 @@ export default function VideoIntro() {
         <video
           ref={bgVideoRef}
           className={styles.bgVideo}
-          src="/hero-video.mp4"
+          src={`${basePath}/hero-video.mp4`}
           autoPlay
           muted
           playsInline
@@ -183,7 +185,7 @@ export default function VideoIntro() {
         <video
           ref={fgVideoRef}
           className={styles.fgVideo}
-          src="/hero-video.mp4"
+          src={`${basePath}/hero-video.mp4`}
           autoPlay
           muted
           playsInline
